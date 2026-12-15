@@ -1,0 +1,304 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Payment</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .payment-container h2,
+        .payment-container h3 {
+            text-align: center;
+        }
+
+        .booking-details p {
+            margin: 12px 0;
+        }
+
+        .payment-qr {
+            display: block;
+            width: 230px;
+            max-width: 100%;
+            margin: 20px auto;
+        }
+
+        .payment-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        .payment-form button {
+            width: 100%;
+            padding: 12px;
+            background: #5f259f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .payment-message {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .success {
+            background: #e8f5e9;
+            color: green;
+        }
+
+        .error {
+            background: #ffebee;
+            color: red;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .submitted {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .payment-status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .payment-status h3 {
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+    <h2>Complete Your Payment</h2>
+
+    <hr>
+
+    <h3>Booking Details</h3>
+
+    <div class="booking-details">
+
+        <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+
+        <p><strong>Customer:</strong> {{ booking.customer.full_name }}</p>
+
+        <p><strong>Room Number:</strong> {{ booking.room.room_number }}</p>
+
+        <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+
+        <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+
+        <p><strong>Guests:</strong> {{ booking.guests }}</p>
+
+        <h2>Total Amount: ₹{{ booking.total_amount }}</h2>
+
+    </div>
+
+    <hr>
+
+    <!-- CUSTOMER PAYMENT STATUS -->
+
+    <h3>Payment Status</h3>
+
+    {% if payment.status == 'pending' %}
+
+        <div class="payment-status pending">
+
+            <h3>Payment Pending</h3>
+
+            <p>Please complete your payment.</p>
+
+        </div>
+
+    {% elif payment.status == 'submitted' %}
+
+        <div class="payment-status submitted">
+
+            <h3>Payment Submitted</h3>
+
+            <p>Your payment details have been submitted successfully.</p>
+
+            <p>Waiting for admin verification.</p>
+
+        </div>
+
+    {% elif payment.status == 'verified' %}
+
+        <div class="payment-status success">
+
+            <h3>Payment Successful!</h3>
+
+            <p>Your payment has been verified.</p>
+
+            <p>Your booking is confirmed.</p>
+
+        </div>
+
+    {% elif payment.status == 'rejected' %}
+
+        <div class="payment-status error">
+
+            <h3>Payment Rejected</h3>
+
+            <p>Your payment could not be verified.</p>
+
+            {% if payment.rejection_reason %}
+
+                <p>
+                    <strong>Reason:</strong>
+                    {{ payment.rejection_reason }}
+                </p>
+
+            {% else %}
+
+                <p>Please check your payment details.</p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+    <hr>
+
+    <!-- PAYMENT SECTION -->
+
+    {% if payment.status != 'verified' %}
+
+        <h3>Pay Using Google Pay / PhonePe</h3>
+
+        <img
+            src="{{ qr_code }}"
+            alt="Hotel Payment QR Code"
+            class="payment-qr"
+        >
+
+        <p style="text-align:center;">
+            Scan the QR code and pay the exact booking amount.
+        </p>
+
+        {% if error %}
+
+            <div class="payment-message error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+        {% if success %}
+
+            <div class="payment-message success">
+                {{ success }}
+            </div>
+
+        {% endif %}
+
+        {% if payment.status == 'submitted' %}
+
+            <div class="payment-message pending">
+
+                <p>Your transaction is under review.</p>
+
+                <p>Please wait for admin verification.</p>
+
+            </div>
+
+            <p>
+                <strong>Transaction ID:</strong>
+                {{ payment.transaction_id }}
+            </p>
+
+        {% elif payment.status == 'rejected' %}
+
+            <h3>Submit Payment Again</h3>
+
+            <p>
+                Please check your payment and enter the new Transaction ID.
+            </p>
+
+            <form method="POST" class="payment-form">
+
+                {% csrf_token %}
+
+                <label>Transaction ID</label>
+
+                <input
+                    type="text"
+                    name="transaction_id"
+                    placeholder="Enter new UPI Transaction ID"
+                    required
+                >
+
+                <button type="submit">
+                    Submit Again
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <h3>Submit Transaction Details</h3>
+
+            <form method="POST" class="payment-form">
+
+                {% csrf_token %}
+
+                <label>Transaction ID</label>
+
+                <input
+                    type="text"
+                    name="transaction_id"
+                    placeholder="Enter UPI Transaction ID"
+                    required
+                >
+
+                <button type="submit">
+                    Submit Payment
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="payment-message success">
+
+            <h3>Booking Confirmed!</h3>
+ 
+            <p>Thank you for choosing Grand Palace Hotel.</p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

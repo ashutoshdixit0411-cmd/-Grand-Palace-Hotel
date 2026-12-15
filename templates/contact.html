@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Grand Palace Hotel</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f6f2;
+            color: #26372f;
+        }
+
+        header {
+            background: #14251f;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo { color: #d9b96e; font-size: 24px; font-weight: bold; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        h1 { color: #b89545; text-align: center; }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 18px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #14251f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover { background: #b89545; }
+
+        .success {
+            background: #e1f5e5;
+            padding: 12px;
+            color: green;
+            text-align: center;
+        }
+
+        footer {
+            background: #14251f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRAND PALACE</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/rooms/">Rooms</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/login/">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Contact Us</h1>
+    <p style="text-align:center">
+        We would love to hear from you!
+    </p>
+
+    {% if success %}
+        <p class="success">
+            Your message has been sent successfully!
+        </p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Subject</label>
+        <input type="text" name="subject" placeholder="Enter subject" required>
+
+        <label>Your Message</label>
+        <textarea name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+</div>
+
+<footer>
+    © 2026 Grand Palace Hotel. All Rights Reserved.
+</footer>
+
+</body>
+</html>

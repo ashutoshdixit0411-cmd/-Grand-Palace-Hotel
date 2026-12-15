@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grand Palace Hotel</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRAND PALACE</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/rooms/">Rooms</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div>
+        <h1>Welcome to Grand Palace Hotel</h1>
+        <p>Experience Luxury, Comfort and Hospitality.</p>
+        <a href="/rooms/" class="btn">Explore Rooms</a>
+    </div>
+</section>
+
+<!-- WELCOME SECTION -->
+
+<section class="welcome">
+    <h2>Experience the Grand Hospitality</h2>
+
+    <p>
+        Enjoy comfortable rooms, excellent service
+        and an unforgettable stay with us.
+    </p>
+</section>
+
+<!-- HOME ROOMS SECTION -->
+
+<section class="home-rooms">
+
+    <div class="home-rooms-heading">
+        <span>OUR ACCOMMODATION</span>
+        <h2>Discover Our Beautiful Rooms</h2>
+        <p>
+            Choose the perfect room for your comfortable stay.
+        </p>
+    </div>
+
+    <div class="home-room-grid">
+
+        {% for room in rooms %}
+
+        <div class="home-room-card">
+
+            {% if room.image %}
+                <img src="{{ room.image.url }}"
+                     alt="{{ room.category.name }}">
+            {% else %}
+                <div class="home-room-no-image">
+                    Image Coming Soon
+                </div>
+            {% endif %}
+
+            <div class="home-room-info">
+
+                <h3>{{ room.category.name }}</h3>
+
+                <p class="home-room-number">
+                    Room Number: {{ room.room_number }}
+                </p>
+
+                <div class="home-room-bottom">
+
+                    <div>
+                        <span>Starting from</span>
+                        <h4>
+                            ₹{{ room.category.price_per_night }}
+                            <small>/ night</small>
+                        </h4>
+                    </div>
+
+                    <a href="/rooms/">View Rooms →</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="no-home-rooms">
+            No available rooms at the moment.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="home-all-rooms">
+        <a href="/rooms/" class="btn">
+            Explore All Rooms
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Grand Palace Hotel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Grand Palace Hotel</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f6f2;
+            color: #26372f;
+        }
+
+        header {
+            background: #14251f;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d9b96e;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            background: #263b32;
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero h1 {
+            color: #d9b96e;
+            font-size: 42px;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .feature h3 {
+            color: #b89545;
+        }
+
+        footer {
+            background: #14251f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 7px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRAND PALACE</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/rooms/">Rooms</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>About Grand Palace</h1>
+    <p>Experience Comfort, Luxury and Hospitality</p>
+</section>
+
+<section class="content">
+
+    <h2>Welcome to Grand Palace Hotel</h2>
+
+    <p>
+        Grand Palace Hotel is designed to provide guests
+        with a comfortable and memorable stay.
+        Our goal is to make every guest feel welcome
+        through quality service and excellent hospitality.
+    </p>
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>Luxury Rooms</h3>
+            <p>Comfortable rooms for a relaxing stay.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Best Hospitality</h3>
+            <p>Friendly service and guest support.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Easy Booking</h3>
+            <p>Simple and convenient room booking.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Grand Palace Hotel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

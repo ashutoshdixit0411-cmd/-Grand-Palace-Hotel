@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Rooms | Grand Palace Hotel</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="gph-rooms-page">
+
+<header class="gph-header">
+    <a href="{% url 'home' %}" class="gph-logo">
+        GRAND <span>PALACE</span>
+        <small>HOTEL & RESORT</small>
+    </a>
+
+    <nav class="gph-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'rooms' %}" class="active">Our Rooms</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}">Login</a>
+    </nav>
+</header>
+
+<section class="gph-rooms-hero">
+    <div class="gph-hero-content">
+        <span>COMFORT • ELEGANCE • LUXURY</span>
+        <h1>Discover Your Perfect Stay</h1>
+        <p>
+            Experience exceptional comfort and hospitality
+            in our thoughtfully designed rooms.
+        </p>
+    </div>
+</section>
+
+<section class="gph-room-section">
+
+    <div class="gph-section-heading">
+        <span>ACCOMMODATION</span>
+        <h2>Explore Our Rooms</h2>
+        <p>Find the perfect space for your next stay.</p>
+    </div>
+
+    <div class="gph-room-grid">
+
+        {% for room in rooms %}
+
+        <article class="gph-room-card">
+
+            <a href="{% url 'room_detail' room.id %}"
+               class="gph-room-image">
+
+                {% if room.image %}
+                    <img src="{{ room.image.url }}"
+                         alt="Room {{ room.room_number }}">
+                {% else %}
+                    <div class="gph-no-image">
+                        <span>Room {{ room.room_number }}</span>
+                        <p>Photo coming soon</p>
+                    </div>
+                {% endif %}
+
+                {% if room.is_available %}
+                    <span class="gph-status available">
+                        Available
+                    </span>
+                {% else %}
+                    <span class="gph-status booked">
+                        Currently Unavailable
+                    </span>
+                {% endif %}
+
+            </a>
+
+            <div class="gph-room-info">
+
+                <div class="gph-room-top">
+                    <span class="gph-room-category">
+                        {{ room.category.name }}
+                    </span>
+
+                    <span class="gph-room-number">
+                        ROOM {{ room.room_number }}
+                    </span>
+                </div>
+
+                <h3>{{ room.category.name }} Room</h3>
+
+                <p class="gph-room-description">
+                    Enjoy a relaxing stay with comfort,
+                    elegance and excellent hospitality.
+                </p>
+
+                <div class="gph-room-details">
+                    <span>Floor {{ room.floor }}</span>
+                    <span>Premium Comfort</span>
+                </div>
+
+                <div class="gph-room-bottom">
+
+                    <div class="gph-room-price">
+                        <strong>
+                            ₹{{ room.category.price_per_night }}
+                        </strong>
+                        <small>/ night</small>
+                    </div>
+
+                    <a href="{% url 'room_detail' room.id %}"
+                       class="gph-view-button">
+                        View Details →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="gph-empty">
+            <h3>No Rooms Available</h3>
+            <p>Please check back later for available rooms.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer class="gph-footer">
+    <h3>GRAND PALACE HOTEL</h3>
+    <p>Experience comfort. Discover luxury.</p>
+    <p>© 2026 Grand Palace Hotel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

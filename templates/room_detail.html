@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ room.category.name }} - Grand Palace Hotel</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">GRAND PALACE</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/rooms/">Rooms</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+</header>
+
+<section class="welcome">
+    <h1>{{ room.category.name }} Room</h1>
+    <h2>Room {{ room.room_number }}</h2>
+
+    {% if room.image %}
+        <img src="{{ room.image.url }}"
+             alt="Room {{ room.room_number }}"
+             style="width:100%; max-width:750px; height:400px; object-fit:cover; border-radius:12px;">
+    {% else %}
+        <p>Photo coming soon</p>
+    {% endif %}
+
+    <h2>Room Details</h2>
+    <p>Category: {{ room.category.name }}</p>
+    <p>Floor: {{ room.floor }}</p>
+    <h2>₹{{ room.category.price_per_night }} / night</h2>
+
+    {% if room.is_available %}
+        <a href="{% url 'book_room' %}?room_id={{ room.id }}">
+            Book This Room
+        </a>
+    {% else %}
+        <p>This room is currently unavailable.</p>
+    {% endif %}
+
+    <p><a href="{% url 'rooms' %}">← Back to Rooms</a></p>
+</section>
+
+<footer>
+    <p>© 2026 Grand Palace Hotel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

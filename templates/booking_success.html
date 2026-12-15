@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Successful - Grand Palace Hotel</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f7f6f2;
+            font-family: Arial, sans-serif;
+            color: #172923;
+        }
+
+        header {
+            background: #14251f;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d9b96e;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .success-card {
+            background: white;
+            max-width: 550px;
+            margin: 60px auto;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: #d9b96e;
+        }
+
+        .success-card h1 {
+            color: #172923;
+        }
+
+        .details {
+            text-align: left;
+            background: #f7f6f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .details p {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        .amount {
+            color: #b89545;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #b89545;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #d9b96e;
+            color: #14251f;
+            padding: 14px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #14251f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .success-card {
+                margin: 30px 15px;
+                padding: 20px;
+            }
+
+            header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRAND PALACE</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/rooms/">Rooms</a>
+    </nav>
+</header>
+
+<div class="success-card">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Booking Submitted!</h1>
+
+    <p>Thank you, {{ booking.customer.full_name }}.</p>
+
+    <p>Your booking request has been received successfully.</p>
+
+    <div class="details">
+
+        <h2>Booking Details</h2>
+
+        <p>
+            <strong>Customer:</strong>
+            {{ booking.customer.full_name }}
+        </p>
+
+        <p>
+            <strong>Room:</strong>
+            {{ booking.room.room_number }}
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ booking.room.category.name }}
+        </p>
+
+        <p>
+            <strong>Check-in:</strong>
+            {{ booking.check_in|date:"M d, Y" }}
+        </p>
+
+        <p>
+            <strong>Check-out:</strong>
+            {{ booking.check_out|date:"M d, Y" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status">{{ booking.status }}</span>
+        </p>
+
+        <hr>
+
+        <p><strong>Total Amount:</strong></p>
+
+        <div class="amount">
+            ₹{{ booking.total_amount|floatformat:2 }}
+        </div>
+
+    </div>
+
+    <a href="/" class="btn">Back to Home</a>
+
+</div>
+
+<footer>
+    <p>© 2026 Grand Palace Hotel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
