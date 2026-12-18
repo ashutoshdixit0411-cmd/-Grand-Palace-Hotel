@@ -12,3 +12,5 @@ db.sqlite3
 photos/
 
 static/css/images/phonepe_qr.jpeg
+
+staticfiles/
